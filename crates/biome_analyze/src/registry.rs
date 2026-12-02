@@ -1,7 +1,7 @@
 use crate::{
-    AddVisitor, AnalysisFilter, GroupCategory, QueryMatcher, Rule, RuleCategory, RuleFilter,
-    RuleExecutionContext, RuleGroup, RuleKey, RuleMetadata, ServiceBag, SignalEntry, SignalRuleKey,
-    Visitor,
+    AddVisitor, AnalysisFilter, GroupCategory, QueryMatcher, Rule, RuleCategory,
+    RuleExecutionContext, RuleFilter, RuleGroup, RuleKey, RuleMetadata, ServiceBag, SignalEntry,
+    SignalRuleKey, Visitor,
     context::RuleContext,
     diagnostics::AnalyzerPanicDiagnostic,
     matcher::{GroupKey, MatchQueryParams},
@@ -204,7 +204,8 @@ impl<L: Language + Default + 'static> RegistryVisitor<L> for RuleRegistryBuilder
             self.registry.disabled_rules.insert((category, rule));
         }
 
-        if !self.filter.match_rule::<R>() || !self.execution_context.includes(R::execution_scope()) {
+        if !self.filter.match_rule::<R>() || !self.execution_context.includes(R::execution_scope())
+        {
             return;
         }
 
