@@ -11,7 +11,9 @@ import type {
 
 /** Identifier nodes that refer to a binding or an external name. */
 export type AnyJsIdentifierReference =
-	JsReferenceIdentifier | JsIdentifierAssignment | JsxReferenceIdentifier;
+	| JsReferenceIdentifier
+	| JsIdentifierAssignment
+	| JsxReferenceIdentifier;
 
 /** Identifier nodes that introduce bindings. */
 export type AnyJsIdentifierBinding =

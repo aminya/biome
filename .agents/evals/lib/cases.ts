@@ -71,7 +71,12 @@ export interface CaseDefinition {
 }
 
 type Optional =
-	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
+	| "hasBody"
+	| "context"
+	| "setup"
+	| "change"
+	| "judges"
+	| "baselineFails";
 
 /** A case with its optional fields filled in. */
 export interface EvalCase
